@@ -16,6 +16,10 @@ class DesignTokenTests(unittest.TestCase):
     def test_valid_manifest_generates_logical_direction_tokens(self):
         data=self.manifest(); out=design_tokens.css(data)
         self.assertIn("direction: ltr",out); self.assertIn("--color-black",out); self.assertEqual(design_tokens.validate(data)[0]["pass"],True)
+    def test_spacing_tokens_use_valid_css_prefix(self):
+        out=design_tokens.css(self.manifest())
+        self.assertIn("--space-2: 8px;",out)
+        self.assertNotIn("--spacin-2",out)
     def test_rtl_direction_is_supported(self):
         data=self.manifest(); data["direction"]="rtl"
         self.assertIn("direction: rtl",design_tokens.css(data))
