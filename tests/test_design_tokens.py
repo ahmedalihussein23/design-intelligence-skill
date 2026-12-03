@@ -22,6 +22,14 @@ class DesignTokenTests(unittest.TestCase):
     def test_bad_color_or_token_rejected(self):
         data=self.manifest(); data["colors"]["red;display"]="#fff"
         with self.assertRaises(ValueError): design_tokens.css(data)
+    def test_empty_contrast_pairs_rejected(self):
+        data=self.manifest(); data["contrast_pairs"]=[]
+        with self.assertRaisesRegex(ValueError,"non-empty array"):
+            design_tokens.validate(data)
+    def test_malformed_contrast_pair_has_clear_error(self):
+        data=self.manifest(); data["contrast_pairs"]=["white on black"]
+        with self.assertRaisesRegex(ValueError,"must be an object"):
+            design_tokens.validate(data)
     def test_low_contrast_fails_cli(self):
         data=self.manifest(); data["contrast_pairs"][0]={"foreground":"black","background":"black"}
         with tempfile.TemporaryDirectory() as tmp:
