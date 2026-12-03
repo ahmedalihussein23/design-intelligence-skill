@@ -53,6 +53,7 @@ def validate(data: dict) -> list[dict]:
 def css(data: dict) -> str:
     report = validate(data)
     lines = [f"/* {data['name']} tokens; contrast checks: {sum(p['pass'] for p in report)}/{len(report)} passed */", f"[data-design-system=\"{data['name']}\"] {{", f"  direction: {data['direction']};"]
+    css_prefix = {"colors": "color", "spacing": "space", "radius": "radius"}
     for group in ("colors", "spacing", "radius"):
         values = data.get(group, {})
         if not isinstance(values, dict):
@@ -66,7 +67,7 @@ def css(data: dict) -> str:
             else:
                 if not isinstance(value, (int, float)) or isinstance(value, bool) or not 0 <= value <= 512: raise ValueError(f"{group} values must be numbers from 0 to 512")
                 rendered = f"{value:g}px"
-            lines.append(f"  --{group[:-1] if group.endswith('s') else group}-{name}: {rendered};")
+            lines.append(f"  --{css_prefix[group]}-{name}: {rendered};")
     lines.append("}")
     return "\n".join(lines) + "\n"
 
