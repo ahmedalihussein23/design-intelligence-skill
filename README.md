@@ -24,7 +24,7 @@ All example contrast pairs pass the configured threshold. The generator does not
 | Target | Status |
 |---|---|
 | Agent Skills metadata | Validated locally |
-| skills CLI | Public install will be tested during the complete release gate |
+| skills CLI | Public Skills CLI install tested for Codex file placement; runtime behavior inside a live agent was not tested. |
 | Codex / Claude Code / Cursor / Copilot / Gemini CLI | Portable skill format; each runtime not individually exercised |
 | CSS generation | Python unit tests and all three profile fixtures passed locally |
 
