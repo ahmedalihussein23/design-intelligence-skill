@@ -25,6 +25,17 @@ def main():
             page.goto(f"http://127.0.0.1:{server.server_port}/demo/index.html", wait_until="load")
             assert page.locator("h1").count() == 1
             assert page.locator("main").count() == 1
+            assert page.get_by_role("button", name="SaaS dashboard").get_attribute("aria-pressed") == "true"
+            page.get_by_role("button", name="RTL research").click()
+            assert page.get_by_role("button", name="RTL research").get_attribute("aria-pressed") == "true"
+            assert "RTL" in page.locator("#profile-summary").inner_text()
+            direction = page.get_by_role("button", name="Text direction: LTR")
+            direction.click()
+            assert page.locator("body").get_attribute("dir") == "rtl"
+            assert page.get_by_role("button", name="Text direction: RTL").get_attribute("aria-pressed") == "true"
+            assert "direction: rtl;" in page.locator("#token-code").inner_text()
+            page.get_by_role("link", name="Inspect active tokens").first.click()
+            assert page.evaluate("location.hash") == "#token-output"
             output = ROOT / "artifacts" / "screenshots"; output.mkdir(parents=True, exist_ok=True)
             for width, height, label in [(1440, 900, "desktop"), (768, 1024, "tablet"), (390, 844, "mobile")]:
                 page.set_viewport_size({"width": width, "height": height})
