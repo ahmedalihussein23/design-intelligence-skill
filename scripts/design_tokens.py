@@ -36,10 +36,12 @@ def validate(data: dict) -> list[dict]:
     if not isinstance(threshold, (int, float)) or isinstance(threshold, bool) or not 1 <= threshold <= 21:
         raise ValueError("min_contrast must be between 1 and 21")
     pairs = data.get("contrast_pairs")
-    if not isinstance(pairs, list):
-        raise ValueError("contrast_pairs must be an array")
+    if not isinstance(pairs, list) or not pairs:
+        raise ValueError("contrast_pairs must be a non-empty array")
     report = []
-    for pair in pairs:
+    for index, pair in enumerate(pairs, start=1):
+        if not isinstance(pair, dict):
+            raise ValueError(f"contrast pair {index} must be an object")
         fg, bg = pair.get("foreground"), pair.get("background")
         if fg not in colors or bg not in colors:
             raise ValueError(f"unknown contrast token in {pair}")
