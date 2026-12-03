@@ -1,0 +1,8 @@
+{
+  "name":"saas-clarity",
+  "direction":"ltr",
+  "colors":{"canvas":"#F7F8FA","surface":"#FFFFFF","text":"#202733","muted":"#536273","action":"#174EA6","on-action":"#FFFFFF"},
+  "contrast_pairs":[{"foreground":"text","background":"canvas"},{"foreground":"muted","background":"surface"},{"foreground":"on-action","background":"action"}],
+  "spacing":{"1":4,"2":8,"3":12,"4":16,"6":24},
+  "radius":{"control":8,"panel":16}
+}

@@ -1,0 +1,8 @@
+{
+  "name":"commerce-quiet",
+  "direction":"ltr",
+  "colors":{"canvas":"#FBF7F1","surface":"#FFFFFF","text":"#30271F","muted":"#675A50","action":"#713B28","on-action":"#FFFFFF"},
+  "contrast_pairs":[{"foreground":"text","background":"canvas"},{"foreground":"muted","background":"surface"},{"foreground":"on-action","background":"action"}],
+  "spacing":{"1":4,"2":8,"3":12,"4":16,"6":24},
+  "radius":{"control":4,"panel":12}
+}

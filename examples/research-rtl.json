@@ -1,0 +1,8 @@
+{
+  "name":"research-rtl",
+  "direction":"rtl",
+  "colors":{"canvas":"#101820","surface":"#1B2833","text":"#F4F5F2","muted":"#B8C5CE","action":"#70D6C5","on-action":"#0A2420"},
+  "contrast_pairs":[{"foreground":"text","background":"canvas"},{"foreground":"muted","background":"surface"},{"foreground":"on-action","background":"action"}],
+  "spacing":{"1":4,"2":8,"3":12,"4":16,"6":24},
+  "radius":{"control":6,"panel":12}
+}
