@@ -24,7 +24,7 @@ All example contrast pairs pass the configured threshold. The generator does not
 | Target | Status |
 |---|---|
 | Agent Skills metadata | Validated locally |
-| skills CLI | Public Skills CLI install tested for Codex file placement; runtime behavior inside a live agent was not tested. |
+| skills CLI | Install command documented; public install of v0.1.1 has not been re-tested |
 | Codex / Claude Code / Cursor / Copilot / Gemini CLI | Portable skill format; each runtime not individually exercised |
 | CSS generation | Python unit tests and all three profile fixtures passed locally |
 
@@ -39,5 +39,7 @@ python3 -m unittest discover -s tests -v
 ```
 
 Tests cover contrast reference values, invalid tokens, RTL, three sample manifests, and the CLI failure exit. Contrast alone does not establish WCAG conformance or browser accessibility.
+
+Version 0.1.1 fixes the generated spacing variable prefix so spacing tokens use `--space-*` names.
 
 MIT licensed; no third-party code or design assets bundled.
