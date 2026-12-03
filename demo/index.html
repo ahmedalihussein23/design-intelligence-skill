@@ -7,7 +7,7 @@ const profileData={
   rtl:{label:"RTL research",tokens:{"--surface":"#1b2833","--text":"#f4f5f2","--muted":"#b8c5ce","--action":"#70d6c5","--on-action":"#0a2420","--radius-panel":"12px","--radius-control":"6px"}},
   commerce:{label:"Commerce",tokens:{"--surface":"#fff","--text":"#30271f","--muted":"#675a50","--action":"#713b28","--on-action":"#fff","--radius-panel":"12px","--radius-control":"4px"}}
 };
-const themeButtons=[...document.querySelectorAll('[data-theme]')];
+const themeButtons=[...document.querySelectorAll('button[data-theme]')];
 const directionButton=document.querySelector('#direction');
 const tokenCode=document.querySelector('#token-code');
 const summary=document.querySelector('#profile-summary');
