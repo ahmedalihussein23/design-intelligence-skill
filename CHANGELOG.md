@@ -1,4 +1,6 @@
-# Changelog
+## 0.1.1 — 2026-12-03
+
+- Reject empty or malformed contrast-pair checks so a token manifest cannot report success without a measurable contrast test.
 
 ## 0.1.0
 
